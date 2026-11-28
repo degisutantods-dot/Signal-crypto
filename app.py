@@ -205,7 +205,7 @@ try:
     wait = int((result.Sinyal == "WAIT / BELUM TERKONFIRMASI").sum())
     a,b,c = st.columns(3); a.metric("Bullish", bull); b.metric("Bearish", bear); c.metric("Wait", wait)
     st.dataframe(result, use_container_width=True, hide_index=True)
-    st.caption("Peringkat hanya mengurutkan sinyal teknikal, bukan jaminan keberhasilan. Data gagal/kosong tidak boleh dianggap sinyal.")
+    st.caption("Created by Degi Sutanto. Dilarang mengcopy, menggandakan tanpa izin dari pembuat.")
     st.caption("Sinyal awal 15m adalah peringatan momentum, bukan konfirmasi. Level ATR adalah simulasi matematis, bukan perintah transaksi.")
     st.caption("Waktu pemindaian: " + st.session_state.get("scan_time", "—"))
 
