@@ -143,7 +143,7 @@ def atr_scenario(price, atr, signal, sl_multiple=1.5, reward_risk=2.0):
         stop = price + sl_multiple * atr
         target = price - reward_risk * sl_multiple * atr
     else:
-        return {"Entry referensi": price, "Stop skenario": np.nan, "Target skenario": np.nan, "Risk/Reward": np.nan}
+        return {"Entry referensi": price, "Target Profit": np.nan, "Target SL": np.nan, "Risk/Reward": np.nan}
     return {"Entry referensi": price, "Stop skenario": stop, "Target skenario": target, "Risk/Reward": reward_risk}
 
 
