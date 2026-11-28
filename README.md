@@ -1,2 +1,2 @@
-# Signal-crypto
-Monitoring signal crpto 
+# Signal-crypto GateIo Exchange 
+by Degi Sutanto 
