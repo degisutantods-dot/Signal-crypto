@@ -14,7 +14,7 @@ WEIGHTS = {"15m": 0.25, "1h": 0.35, "4h": 0.40}
 st.set_page_config(page_title="Gate AI Trading Intelligence V3.2", page_icon="📊", layout="wide")
 st.title("📊 GATE AI TRADING INTELLIGENCE — V3.2")
 st.caption("Gate.io USDT scanner • Early signal • Bull/Bear confirmation • ATR scenario levels • EMA • RSI • MACD • ADX • Volume • 15m / 1h / 4h")
-st.warning("Alat bantu analisis berbasis aturan teknikal, bukan penasihat keuangan atau prediksi pasti. Tidak ada transaksi otomatis. Sinyal dapat salah dan seluruh modal berisiko.")
+st.warning("Alat bantu analisis berbasis aturan teknikal, bukan penasihat keuangan atau prediksi pasti. Tidak ada transaksi otomatis. Sinyal dapat salah dan seluruh modal berisiko,Max Leverage 50% dari leverage yang tersedia.")
 
 @st.cache_data(ttl=45, show_spinner=False)
 def fetch_tickers():
