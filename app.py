@@ -37,29 +37,7 @@ def get_pairs():
     return sorted(set(pairs))
 
 @st.cache_data(ttl=45)
-def candles(pair, interval, limit=220):
-    r = requests.get(
-        f"{BASE}/spot/candlesticks",
-        params={"currency_pair": pair, "interval": interval, "limit": limit},
-        timeout=TIMEOUT,
-    )
-    r.raise_for_status()
-    raw = r.json()
-    # Gate response: [timestamp, volume, close, high, low, open]
-    df = pd.DataFrame(raw, columns=["ts", "volume", "close", "high", "low", "open"])
-    for c in ["volume", "close", "high", "low", "open"]:
-        df[c] = pd.to_numeric(df[c], errors="coerce")
-    df["ts"] = pd.to_datetime(pd.to_numeric(df["ts"]), unit="s", utc=True)
-    return df.sort_values("ts").dropna().reset_index(drop=True)
-
-def indicators(df):
-    d = df.copy()
-    c, h, l = d.close, d.high, d.low
-    d["ema9"] = c.ewm(span=9, adjust=False).mean()
-    d["ema21"] = c.ewm(span=21, adjust=False).mean()
-    d["ema200"] = c.ewm(span=200, adjust=False).mean()
-    delta = c.diff()
-    gain = delta.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
+t6    gain = delta.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
     loss = (-delta.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
     rs = gain / loss.replace(0, np.nan)
     d["rsi"] = 100 - (100 / (1 + rs))
