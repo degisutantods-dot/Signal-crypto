@@ -58,7 +58,7 @@ t6    gain = delta.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
     d["adx"] = dx.ewm(alpha=1/14, adjust=False).mean()
     d["plus_di"], d["minus_di"] = plus_di, minus_di
     d["vol_ma20"] = d.volume.rolling(20).mean()
-    return d
+    return df
 
 def candle_pattern(d):
     x = d.iloc[-1]
