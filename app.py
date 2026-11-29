@@ -15,7 +15,7 @@ EXCLUDE_BASES = {
 st.set_page_config(page_title="Signal Crypto AI V4", page_icon="📊", layout="wide")
 st.title("📊 Signal Crypto AI V4.5")
 st.caption("Gate.io • Smart Volume • Bullish Strength • Early Dump & Exit Warning • ATR TP/SL • 4H utama, konfirmasi 1H dan 15M")
-st.warning("TP/SL dan skor risiko adalah estimasi teknikal berbasis candle/ATR, bukan kepastian atau instruksi transaksi. Tidak menghitung biaya, slippage, funding, leverage, maupun risiko likuidasi.")
+st.warning("TP/SL dan skor risiko adalah estimasi teknikal berbasis candle/ATR, bukan kepastian atau instruksi transaksi. Tidak menghitung biaya, slippage, funding, leverage, maupun risiko likuidasi.created by Degi Sutanto.")
 
 @st.cache_data(ttl=60)
 def get_pairs():
